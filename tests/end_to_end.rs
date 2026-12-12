@@ -856,6 +856,15 @@ fn a_field_named_in_a_destructuring_pattern_leaks_like_a_field_that_is_read() {
 }
 
 #[test]
+fn a_call_on_a_value_of_a_dependency_type_does_not_hide_the_leaks_of_a_workspace_type() {
+    let workspace = workspace("external_receiver", None, "external-receiver");
+    assert_eq!(
+        keys(&workspace),
+        ["field-leak a::q::Q::len", "field-leak a::q::Q::tag"]
+    );
+}
+
+#[test]
 fn a_typescript_workspace_reports_its_cycles_tangles_and_leaks() {
     let workspace = workspace("typescript", None, "typescript");
     let result = run(&workspace, &[]);
