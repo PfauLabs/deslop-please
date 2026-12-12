@@ -840,6 +840,22 @@ fn a_getter_that_hands_out_a_slice_of_a_field_is_an_accessor_not_a_user_of_it() 
 }
 
 #[test]
+fn a_field_named_in_a_destructuring_pattern_leaks_like_a_field_that_is_read() {
+    let workspace = workspace("destructured_fields", None, "destructured-fields");
+    assert_eq!(
+        keys(&workspace),
+        [
+            "field-leak fx::q::Q::count",
+            "field-leak fx::q::Q::flag",
+            "field-leak fx::q::Q::inner",
+            "field-leak fx::q::Q::items",
+            "field-leak fx::q::Q::log",
+            "field-leak fx::q::Q::tag",
+        ]
+    );
+}
+
+#[test]
 fn a_typescript_workspace_reports_its_cycles_tangles_and_leaks() {
     let workspace = workspace("typescript", None, "typescript");
     let result = run(&workspace, &[]);
